@@ -1,0 +1,118 @@
+<view class="container" wx:if="{{!loading && detail}}">
+  <view class="detail-header card">
+    <view class="header-top">
+      <text class="detail-title">咨询详情</text>
+      <view class="tag {{detail.statusClass}}">{{detail.statusText}}</view>
+    </view>
+    <text class="detail-time">{{detail.formattedTime}}</text>
+  </view>
+
+  <view class="detail-section card">
+    <text class="section-title">养殖信息</text>
+    <view class="info-grid">
+      <view class="info-item">
+        <text class="info-label">品种</text>
+        <text class="info-value">{{detail.speciesName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">养殖模式</text>
+        <text class="info-value">{{detail.farmingModeName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">养殖面积</text>
+        <text class="info-value">{{detail.areaName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">养殖阶段</text>
+        <text class="info-value">{{detail.stageName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">存塘密度</text>
+        <text class="info-value">{{detail.densityName}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-section card">
+    <text class="section-title">症状信息</text>
+    <view class="symptom-section">
+      <text class="symptom-label">外部症状：</text>
+      <view class="symptom-tags">
+        <text class="symptom-tag" wx:for="{{detail.symptomLabels}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+    <view class="symptom-section" wx:if="{{detail.internalSymptomLabels}}">
+      <text class="symptom-label">内部症状：</text>
+      <view class="symptom-tags">
+        <text class="symptom-tag" wx:for="{{detail.internalSymptomLabels}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-section card">
+    <text class="section-title">水质参数</text>
+    <view class="info-grid">
+      <view class="info-item">
+        <text class="info-label">水温</text>
+        <text class="info-value">{{detail.waterTemp}}℃</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">pH值</text>
+        <text class="info-value">{{detail.ph}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">溶氧量</text>
+        <text class="info-value">{{detail.dissolvedOxygen}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-section card" wx:if="{{detail.deathDate}}">
+    <text class="section-title">死亡情况</text>
+    <view class="info-grid">
+      <view class="info-item">
+        <text class="info-label">发病时间</text>
+        <text class="info-value">{{detail.deathDate}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">死亡趋势</text>
+        <text class="info-value">{{detail.deathTrendName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">日死亡率</text>
+        <text class="info-value">{{detail.dailyMortality}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">累计死亡率</text>
+        <text class="info-value">{{detail.cumulativeMortality}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-section card" wx:if="{{detail.diagnosisResult}}">
+    <text class="section-title">诊断结果</text>
+    <view class="diagnosis-content">
+      <view class="diagnosis-item">
+        <text class="diagnosis-label">确诊疫病：</text>
+        <text class="diagnosis-value">{{detail.diagnosisResult.diseaseName}}</text>
+      </view>
+      <view class="diagnosis-item" wx:if="{{detail.severityText}}">
+        <text class="diagnosis-label">风险等级：</text>
+        <view class="tag {{detail.severityClass}}">{{detail.severityText}}</view>
+      </view>
+      <view class="diagnosis-item">
+        <text class="diagnosis-label">处置建议：</text>
+        <text class="diagnosis-value advice-text">{{detail.diagnosisResult.advice}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-section card" wx:if="{{detail.images && detail.images.length > 0}}">
+    <text class="section-title">上传照片</text>
+    <view class="image-grid">
+      <image class="detail-image" wx:for="{{detail.images}}" wx:key="index" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}" />
+    </view>
+  </view>
+</view>
+
+<view class="loading" wx:if="{{loading}}">加载中...</view>

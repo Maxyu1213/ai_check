@@ -1,0 +1,65 @@
+<view class="container">
+  <view class="form-card card">
+    <text class="section-title">新增知识条目</text>
+
+    <view class="form-group">
+      <text class="form-label">疫病代号 *</text>
+      <input class="form-input" placeholder="如：EHP、WSSV" value="{{formData.name}}" bindinput="onNameInput" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">完整名称 *</text>
+      <input class="form-input" placeholder="如：虾肠胞虫" value="{{formData.fullName}}" bindinput="onFullNameInput" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">分类</text>
+      <picker mode="selector" range="{{['病毒', '细菌', '寄生虫', '其他']}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="form-picker">
+          <text>{{['病毒', '细菌', '寄生虫', '其他'][categoryIndex]}}</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">危害等级</text>
+      <picker mode="selector" range="{{['高风险', '中风险', '低风险']}}" value="{{hazardIndex}}" bindchange="onHazardChange">
+        <view class="form-picker">
+          <text>{{['高风险', '中风险', '低风险'][hazardIndex]}}</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">症状（每行一个）</text>
+      <textarea class="form-textarea" placeholder="如：肝胰腺萎缩" value="{{formData.symptoms}}" bindinput="onSymptomsInput" maxlength="500" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">处置建议（每行一个）</text>
+      <textarea class="form-textarea" placeholder="如：使用碘制剂全池消毒" value="{{formData.recommendations}}" bindinput="onRecommendationsInput" maxlength="1000" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">Ct值判定规则（可选）</text>
+      <view class="ct-rules">
+        <view class="ct-item">
+          <text class="ct-label">阳性</text>
+          <input class="ct-input" placeholder="如：<28" value="{{formData.ctRules.positive}}" bindinput="onCtPositiveInput" />
+        </view>
+        <view class="ct-item">
+          <text class="ct-label">可疑</text>
+          <input class="ct-input" placeholder="如：28-35" value="{{formData.ctRules.suspicious}}" bindinput="onCtSuspiciousInput" />
+        </view>
+        <view class="ct-item">
+          <text class="ct-label">阴性</text>
+          <input class="ct-input" placeholder="如：>35" value="{{formData.ctRules.negative}}" bindinput="onCtNegativeInput" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-btn">
+    <button class="btn-primary" bindtap="handleSubmit" loading="{{submitting}}">添加</button>
+  </view>
+</view>

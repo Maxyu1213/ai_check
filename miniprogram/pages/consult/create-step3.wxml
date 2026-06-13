@@ -1,0 +1,96 @@
+<view class="container">
+  <view class="step-bar">
+    <view class="step-item">
+      <view class="step-num">1</view>
+      <text class="step-text">基础信息</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step-item">
+      <view class="step-num">2</view>
+      <text class="step-text">症状选择</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step-item active">
+      <view class="step-num">3</view>
+      <text class="step-text">水质+上传</text>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <text class="section-title">水质参数</text>
+
+    <view class="form-group">
+      <text class="form-label">水温（℃）</text>
+      <input class="form-input" type="digit" placeholder="请输入水温" value="{{waterTemp}}" bindinput="onWaterTempInput" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">pH值</text>
+      <picker mode="selector" range="{{options.ph}}" range-key="label" value="{{phIndex}}" bindchange="onPhChange">
+        <view class="form-picker">
+          <text wx:if="{{phIndex >= 0}}">{{options.ph[phIndex].label}}</text>
+          <text wx:else class="placeholder">请选择pH值</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">溶氧量（mg/L）</text>
+      <picker mode="selector" range="{{options.dissolvedOxygen}}" range-key="label" value="{{dissolvedOxygenIndex}}" bindchange="onDissolvedOxygenChange">
+        <view class="form-picker">
+          <text wx:if="{{dissolvedOxygenIndex >= 0}}">{{options.dissolvedOxygen[dissolvedOxygenIndex].label}}</text>
+          <text wx:else class="placeholder">请选择溶氧量</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <text class="section-title">上传资料</text>
+
+    <view class="form-group">
+      <text class="form-label">检测报告（PDF）</text>
+      <view wx:if="{{!reportFile}}" class="upload-btn" bindtap="chooseReportFile">
+        <text class="upload-icon">📄</text>
+        <text class="upload-text">选择PDF文件</text>
+      </view>
+      <view wx:else class="file-item">
+        <text class="file-name">{{reportFileName}}</text>
+        <text class="file-remove" bindtap="removeReportFile">✕</text>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">样品照片（最多9张）</text>
+      <view class="image-grid">
+        <view class="image-item" wx:for="{{sampleImages}}" wx:key="index">
+          <image class="image-thumb" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}" data-current="{{sampleImages}}" />
+          <text class="image-remove" bindtap="removeSampleImage" data-index="{{index}}">✕</text>
+        </view>
+        <view class="image-add" wx:if="{{sampleImages.length < 9}}" bindtap="chooseSampleImages">
+          <text class="add-icon">+</text>
+          <text class="add-text">拍照/选图</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">池塘/水体照片（最多9张）</text>
+      <view class="image-grid">
+        <view class="image-item" wx:for="{{pondImages}}" wx:key="index">
+          <image class="image-thumb" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}" data-current="{{pondImages}}" />
+          <text class="image-remove" bindtap="removePondImage" data-index="{{index}}">✕</text>
+        </view>
+        <view class="image-add" wx:if="{{pondImages.length < 9}}" bindtap="choosePondImages">
+          <text class="add-icon">+</text>
+          <text class="add-text">拍照/选图</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-btn">
+    <button class="btn-secondary" bindtap="prevStep" style="margin-right:20rpx;">上一步</button>
+    <button class="btn-primary submit-btn" bindtap="submitConsult" loading="{{submitting}}" style="flex:1;">提交咨询</button>
+  </view>
+</view>

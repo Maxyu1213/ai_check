@@ -1,0 +1,113 @@
+<view class="container" wx:if="{{!loading && detail}}">
+  <view class="detail-card card">
+    <text class="section-title">客户提交数据</text>
+
+    <view class="info-grid">
+      <view class="info-item">
+        <text class="info-label">品种</text>
+        <text class="info-value">{{detail.speciesName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">养殖模式</text>
+        <text class="info-value">{{detail.farmingModeName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">养殖面积</text>
+        <text class="info-value">{{detail.areaName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">养殖阶段</text>
+        <text class="info-value">{{detail.stageName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">存塘密度</text>
+        <text class="info-value">{{detail.densityName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">提交时间</text>
+        <text class="info-value">{{detail.formattedTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-card card">
+    <text class="section-title">症状信息</text>
+    <view class="symptom-block">
+      <text class="symptom-label">外部症状：</text>
+      <view class="symptom-tags">
+        <text class="symptom-tag" wx:for="{{detail.symptomLabels}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+    <view class="symptom-block" wx:if="{{detail.internalSymptomLabels}}">
+      <text class="symptom-label">内部症状：</text>
+      <view class="symptom-tags">
+        <text class="symptom-tag" wx:for="{{detail.internalSymptomLabels}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-card card">
+    <text class="section-title">水质参数</text>
+    <view class="info-grid">
+      <view class="info-item">
+        <text class="info-label">水温</text>
+        <text class="info-value">{{detail.waterTemp}}℃</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">pH值</text>
+        <text class="info-value">{{detail.ph}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">溶氧量</text>
+        <text class="info-value">{{detail.dissolvedOxygen}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-card card" wx:if="{{detail.images && detail.images.length > 0}}">
+    <text class="section-title">上传照片</text>
+    <view class="image-grid">
+      <image class="detail-image" wx:for="{{detail.images}}" wx:key="index" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}" />
+    </view>
+  </view>
+
+  <view class="diagnosis-form card">
+    <text class="section-title">诊断录入</text>
+
+    <view class="form-group">
+      <text class="form-label">确诊疫病</text>
+      <picker mode="selector" range="{{diseases}}" range-key="label" value="{{diseaseIndex}}" bindchange="onDiseaseChange">
+        <view class="form-picker">
+          <text wx:if="{{diseaseIndex >= 0}}">{{diseases[diseaseIndex].label}}</text>
+          <text wx:else class="placeholder">请选择确诊疫病</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">风险等级</text>
+      <picker mode="selector" range="{{options.severity}}" range-key="label" value="{{severityIndex}}" bindchange="onSeverityChange">
+        <view class="form-picker">
+          <text wx:if="{{severityIndex >= 0}}">{{options.severity[severityIndex].label}}</text>
+          <text wx:else class="placeholder">请选择风险等级</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">处置建议</text>
+      <textarea class="form-textarea" placeholder="请输入处置建议..." value="{{advice}}" bindinput="onAdviceInput" maxlength="1000" auto-height />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">保存到知识库</text>
+      <switch checked="{{saveToKnowledge}}" bindchange="onSaveToKnowledgeChange" color="#1e40af" />
+    </view>
+  </view>
+
+  <view class="bottom-btn">
+    <button class="btn-primary submit-btn" bindtap="submitDiagnosis">提交诊断</button>
+  </view>
+</view>
+
+<view class="loading" wx:if="{{loading}}">加载中...</view>

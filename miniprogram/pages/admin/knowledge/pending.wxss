@@ -1,0 +1,138 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.page-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1e40af;
+}
+
+.total-text {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.pending-list {
+  padding-bottom: 40rpx;
+}
+
+.pending-item {
+  margin-bottom: 16rpx;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.item-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1e40af;
+}
+
+.item-fullname {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.item-meta {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.meta-text {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.item-symptoms {
+  margin-bottom: 16rpx;
+}
+
+.symptom-label {
+  font-size: 26rpx;
+  color: #666666;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.symptom-tags {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.symptom-tag {
+  display: inline-block;
+  padding: 8rpx 16rpx;
+  background-color: #e0e7ff;
+  color: #1e40af;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  margin-right: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.item-recommendations {
+  margin-bottom: 16rpx;
+}
+
+.recommendation-label {
+  font-size: 26rpx;
+  color: #666666;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.recommendation-text {
+  display: block;
+  font-size: 26rpx;
+  color: #333333;
+  padding: 8rpx 0;
+  line-height: 1.5;
+}
+
+.item-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.btn-reject {
+  background-color: #fee2e2;
+  color: #dc2626;
+  font-size: 24rpx;
+  border: none;
+}
+
+.btn-reject::after {
+  border: none;
+}
+
+.btn-approve {
+  background-color: #dcfce7;
+  color: #16a34a;
+  font-size: 24rpx;
+  border: none;
+}
+
+.btn-approve::after {
+  border: none;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  display: block;
+  margin-bottom: 20rpx;
+}

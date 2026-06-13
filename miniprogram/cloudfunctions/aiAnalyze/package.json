@@ -1,0 +1,9 @@
+{
+  "name": "aiAnalyze",
+  "version": "1.0.0",
+  "description": "AI分析云函数（PDF+照片+Qwen3.6-plus+知识库）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "createKnowledge",
+  "version": "1.0.0",
+  "description": "创建知识库条目（小程序管理端）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

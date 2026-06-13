@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">知识库管理</text>
+    <view class="tag tag-green" bindtap="navigateToAdd">+ 新增</view>
+  </view>
+
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索疫病名称..." value="{{searchValue}}" bindinput="onSearchInput" bindconfirm="onSearchConfirm" />
+    <view class="search-btn" bindtap="onSearchConfirm">搜索</view>
+  </view>
+
+  <view class="filter-bar">
+    <view class="filter-item {{categoryFilter === 'all' ? 'active' : ''}}" bindtap="onCategoryFilter" data-category="all">
+      全部
+    </view>
+    <view class="filter-item {{categoryFilter === 'virus' ? 'active' : ''}}" bindtap="onCategoryFilter" data-category="virus">
+      病毒
+    </view>
+    <view class="filter-item {{categoryFilter === 'bacteria' ? 'active' : ''}}" bindtap="onCategoryFilter" data-category="bacteria">
+      细菌
+    </view>
+    <view class="filter-item {{categoryFilter === 'parasite' ? 'active' : ''}}" bindtap="onCategoryFilter" data-category="parasite">
+      寄生虫
+    </view>
+  </view>
+
+  <view class="knowledge-list">
+    <view class="knowledge-item card" wx:for="{{list}}" wx:key="_id" bindtap="navigateToEdit" data-id="{{item._id}}">
+      <view class="knowledge-header">
+        <text class="knowledge-name">{{item.name}}</text>
+        <view class="tag {{item.hazardClass}}">{{item.hazardText}}</view>
+      </view>
+      <text class="knowledge-fullname">{{item.fullName}}</text>
+      <view class="knowledge-meta">
+        <view class="tag {{item.statusClass}}">{{item.statusText}}</view>
+        <text class="knowledge-source">{{item.sourceText}}</text>
+        <text class="knowledge-count">分析 {{item.analysisCount}} 次</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+
+  <view class="loading" wx:if="{{!hasMore && list.length > 0}}">没有更多了</view>
+
+  <view class="empty-state" wx:if="{{!loading && list.length === 0}}">
+    <text class="empty-icon">📚</text>
+    <text class="empty-text">暂无知识库内容</text>
+    <button class="btn-primary create-btn" bindtap="navigateToAdd">新增知识</button>
+  </view>
+</view>

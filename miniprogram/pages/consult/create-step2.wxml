@@ -1,0 +1,149 @@
+<view class="container">
+  <view class="step-bar">
+    <view class="step-item" bindtap="prevStep">
+      <view class="step-num">1</view>
+      <text class="step-text">基础信息</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step-item active">
+      <view class="step-num">2</view>
+      <text class="step-text">症状选择</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step-item">
+      <view class="step-num">3</view>
+      <text class="step-text">水质+上传</text>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <text class="section-title">外部症状（多选）</text>
+    <view class="symptom-groups">
+      <view class="symptom-group" wx:for="{{isShrimp ? shrimpSymptoms.external : fishSymptoms.external}}" wx:key="category">
+        <text class="group-title">{{item.category}}</text>
+        <view class="symptom-tags">
+          <view class="symptom-tag {{s.selected ? 'selected' : ''}}"
+                wx:for="{{item.symptoms}}" wx:for-item="s" wx:key="id"
+                bindtap="toggleSymptom" data-id="{{s.id}}">
+            {{s.name}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <text class="section-title">内部症状（多选）</text>
+    <view class="symptom-groups">
+      <view class="symptom-group" wx:for="{{isShrimp ? shrimpSymptoms.internal : fishSymptoms.internal}}" wx:key="category">
+        <text class="group-title">{{item.category}}</text>
+        <view class="symptom-tags">
+          <view class="symptom-tag {{s.selected ? 'selected' : ''}}"
+                wx:for="{{item.symptoms}}" wx:for-item="s" wx:key="id"
+                bindtap="toggleInternalSymptom" data-id="{{s.id}}">
+            {{s.name}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <text class="section-title">死亡情况</text>
+
+    <view class="form-group">
+      <text class="form-label">发病时间</text>
+      <picker mode="date" value="{{deathDate}}" start="2020-01-01" end="2030-12-31" bindchange="onDeathDateChange">
+        <view class="form-picker">
+          <text wx:if="{{deathDate}}">{{deathDate}}</text>
+          <text wx:else class="placeholder">请选择发病时间</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">死亡趋势</text>
+      <picker mode="selector" range="{{options.deathTrend}}" range-key="label" value="{{deathTrendIndex}}" bindchange="onDeathTrendChange">
+        <view class="form-picker">
+          <text wx:if="{{deathTrendIndex >= 0}}">{{options.deathTrend[deathTrendIndex].label}}</text>
+          <text wx:else class="placeholder">请选择死亡趋势</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">日死亡率</text>
+      <picker mode="selector" range="{{options.dailyMortality}}" range-key="label" value="{{dailyMortalityIndex}}" bindchange="onDailyMortalityChange">
+        <view class="form-picker">
+          <text wx:if="{{dailyMortalityIndex >= 0}}">{{options.dailyMortality[dailyMortalityIndex].label}}</text>
+          <text wx:else class="placeholder">请选择日死亡率</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">累计死亡率</text>
+      <picker mode="selector" range="{{options.cumulativeMortality}}" range-key="label" value="{{cumulativeMortalityIndex}}" bindchange="onCumulativeMortalityChange">
+        <view class="form-picker">
+          <text wx:if="{{cumulativeMortalityIndex >= 0}}">{{options.cumulativeMortality[cumulativeMortalityIndex].label}}</text>
+          <text wx:else class="placeholder">请选择累计死亡率</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">发病周期</text>
+      <picker mode="selector" range="{{options.outbreakCycle}}" range-key="label" value="{{outbreakCycleIndex}}" bindchange="onOutbreakCycleChange">
+        <view class="form-picker">
+          <text wx:if="{{outbreakCycleIndex >= 0}}">{{options.outbreakCycle[outbreakCycleIndex].label}}</text>
+          <text wx:else class="placeholder">请选择发病周期</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <text class="section-title">用药历史</text>
+
+    <view class="form-group">
+      <text class="form-label">近期用药（多选）</text>
+      <view class="symptom-tags">
+        <view class="symptom-tag {{selectedMedications.indexOf(m.value) >= 0 ? 'selected' : ''}}"
+              wx:for="{{options.medication}}" wx:key="value"
+              bindtap="toggleMedication" data-value="{{item.value}}">
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">是否做过检测</text>
+      <radio-group bindchange="onHasTestedChange">
+        <label class="radio-item">
+          <radio value="0" checked="{{hasTested === 'yes'}}" />
+          <text>是</text>
+        </label>
+        <label class="radio-item">
+          <radio value="1" checked="{{hasTested === 'no'}}" />
+          <text>否</text>
+        </label>
+      </radio-group>
+    </view>
+
+    <view class="form-group" wx:if="{{showTestItems}}">
+      <text class="form-label">检测项目（多选）</text>
+      <view class="symptom-tags">
+        <view class="symptom-tag {{selectedTestItems.indexOf(t.value) >= 0 ? 'selected' : ''}}"
+              wx:for="{{options.testItems}}" wx:key="value"
+              bindtap="toggleTestItem" data-value="{{item.value}}">
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-btn">
+    <button class="btn-secondary" bindtap="prevStep" style="margin-right:20rpx;">上一步</button>
+    <button class="btn-primary" bindtap="nextStep" style="flex:1;">下一步：水质+上传</button>
+  </view>
+</view>

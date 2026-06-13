@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">待审核知识</text>
+    <text class="total-text">共 {{total}} 条</text>
+  </view>
+
+  <view class="pending-list">
+    <view class="pending-item card" wx:for="{{list}}" wx:key="_id">
+      <view class="item-header">
+        <text class="item-name">{{item.name}}</text>
+        <view class="tag tag-blue">{{item.sourceText || 'AI生成'}}</view>
+      </view>
+
+      <text class="item-fullname">{{item.fullName}}</text>
+
+      <view class="item-meta">
+        <text class="meta-text">分类：{{item.categoryText}}</text>
+        <text class="meta-text">危害：{{item.hazardText}}</text>
+        <text class="meta-text">分析 {{item.analysisCount}} 次</text>
+      </view>
+
+      <view class="item-symptoms" wx:if="{{item.symptoms && item.symptoms.length > 0}}">
+        <text class="symptom-label">症状：</text>
+        <view class="symptom-tags">
+          <text class="symptom-tag" wx:for="{{item.symptoms}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+
+      <view class="item-recommendations" wx:if="{{item.recommendations && item.recommendations.length > 0}}">
+        <text class="recommendation-label">处置建议：</text>
+        <text class="recommendation-text" wx:for="{{item.recommendations}}" wx:key="*this">• {{item}}</text>
+      </view>
+
+      <view class="item-actions">
+        <button class="btn-reject" size="mini" bindtap="handleAudit" data-id="{{item._id}}" data-action="reject">拒绝</button>
+        <button class="btn-approve" size="mini" bindtap="handleAudit" data-id="{{item._id}}" data-action="approve">通过</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+
+  <view class="empty-state" wx:if="{{!loading && list.length === 0}}">
+    <text class="empty-icon">✅</text>
+    <text class="empty-text">暂无待审核条目</text>
+  </view>
+</view>

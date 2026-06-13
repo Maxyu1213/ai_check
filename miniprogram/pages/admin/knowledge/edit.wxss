@@ -1,0 +1,54 @@
+.form-card {
+  margin-bottom: 160rpx;
+}
+
+.placeholder {
+  color: #cccccc;
+}
+
+.form-textarea {
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  border: 1rpx solid #e5e5e5;
+  min-height: 160rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ct-rules {
+  display: flex;
+  gap: 16rpx;
+}
+
+.ct-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ct-label {
+  font-size: 24rpx;
+  color: #666666;
+  margin-bottom: 8rpx;
+}
+
+.ct-input {
+  background-color: #f9f9f9;
+  border-radius: 8rpx;
+  padding: 16rpx;
+  font-size: 26rpx;
+  border: 1rpx solid #e5e5e5;
+  text-align: center;
+}
+
+.bottom-btn {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx;
+  background-color: #ffffff;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.05);
+}

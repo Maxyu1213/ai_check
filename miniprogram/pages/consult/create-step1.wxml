@@ -1,0 +1,85 @@
+<view class="container">
+  <view class="step-bar">
+    <view class="step-item active">
+      <view class="step-num">1</view>
+      <text class="step-text">基础信息</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step-item">
+      <view class="step-num">2</view>
+      <text class="step-text">症状选择</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step-item">
+      <view class="step-num">3</view>
+      <text class="step-text">水质+上传</text>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <text class="section-title">养殖品种</text>
+
+    <view class="type-switch">
+      <view class="type-btn {{currentType === 'shrimp' ? 'active' : ''}}" bindtap="switchType" data-type="shrimp">
+        虾类
+      </view>
+      <view class="type-btn {{currentType === 'fish' ? 'active' : ''}}" bindtap="switchType" data-type="fish">
+        鱼类
+      </view>
+    </view>
+
+    <picker mode="selector" range="{{speciesList}}" range-key="label" value="{{currentSpeciesIndex}}" bindchange="onSpeciesChange">
+      <view class="form-picker">
+        <text>{{speciesList[currentSpeciesIndex].label}}</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="form-section">
+    <text class="section-title">养殖信息</text>
+
+    <view class="form-group">
+      <text class="form-label">养殖模式</text>
+      <picker mode="selector" range="{{options.farmingMode}}" range-key="label" value="{{modeIndex}}" bindchange="onModeChange">
+        <view class="form-picker">
+          <text wx:if="{{modeIndex >= 0}}">{{options.farmingMode[modeIndex].label}}</text>
+          <text wx:else class="placeholder">请选择养殖模式</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">养殖面积</text>
+      <picker mode="selector" range="{{options.area}}" range-key="label" value="{{areaIndex}}" bindchange="onAreaChange">
+        <view class="form-picker">
+          <text wx:if="{{areaIndex >= 0}}">{{options.area[areaIndex].label}}</text>
+          <text wx:else class="placeholder">请选择养殖面积</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">养殖阶段</text>
+      <picker mode="selector" range="{{options.stage}}" range-key="label" value="{{stageIndex}}" bindchange="onStageChange">
+        <view class="form-picker">
+          <text wx:if="{{stageIndex >= 0}}">{{options.stage[stageIndex].label}}</text>
+          <text wx:else class="placeholder">请选择养殖阶段</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">存塘密度</text>
+      <picker mode="selector" range="{{options.density}}" range-key="label" value="{{densityIndex}}" bindchange="onDensityChange">
+        <view class="form-picker">
+          <text wx:if="{{densityIndex >= 0}}">{{options.density[densityIndex].label}}</text>
+          <text wx:else class="placeholder">请选择存塘密度</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="bottom-btn">
+    <button class="btn-primary" bindtap="nextStep">下一步：选择症状</button>
+  </view>
+</view>

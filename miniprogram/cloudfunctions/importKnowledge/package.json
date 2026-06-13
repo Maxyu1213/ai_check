@@ -1,0 +1,9 @@
+{
+  "name": "importKnowledge",
+  "version": "1.0.0",
+  "description": "批量导入知识库（后台）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
